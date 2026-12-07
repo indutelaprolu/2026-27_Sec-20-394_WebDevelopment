@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VIBRANCE 2026 | College Fest</title>
+
+    <meta name="description" content="Join VIBRANCE 2026, a college festival featuring technical events, cultural competitions, workshops, and exciting activities.">
+
+    <!-- ALL CSS IS INSIDE THIS STYLE TAG -->
+    <style>
+        /* =========================
+           GENERAL RESET AND COLORS
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --purple: #7c3aed;
+            --pink: #ec4899;
+            --orange: #fb923c;
+            --yellow: #facc15;
+            --blue: #38bdf8;
+            --dark: #17132b;
+            --light: #fff8ff;
+            --text: #29233d;
+            --muted: #6b647c;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #7c3aed, #ec4899, #fb923c);
+        }
+
+        html {
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button,
+        input[type="submit"] {
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title .eyebrow {
+            color: var(--purple);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.2;
+            margin: 10px 0;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 12px auto 0;
+        }
+
+        .gradient-text {
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 50px;
+            background: var(--gradient);
+            color: var(--white);
+            font-weight: 750;
+            box-shadow: 0 8px 22px rgba(124, 58, 237, 0.22);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--purple);
+        }
+
+        /* =========================
+           NAVIGATION BAR
+        ========================== */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 3px 20px rgba(35, 20, 60, 0.08);
+        }
+
+        .nav-inner {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: 950;
+            letter-spacing: -1px;
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--dark);
+            background: none;
+            -webkit-text-fill-color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.91rem;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+        }
+
+        .nav-links .nav-register {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 660px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(250, 204, 21, 0.25), transparent 22%),
+                radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.28), transparent 25%),
+                radial-gradient(circle at 80% 85%, rgba(236, 72, 153, 0.35), transparent 28%),
+                linear-gradient(130deg, #211047, #6427a9 50%, #b83280);
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 500px;
+            height: 500px;
+            top: -170px;
+            right: -80px;
+        }
+
+        .hero::after {
+            width: 350px;
+            height: 350px;
+            bottom: -190px;
+            left: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 790px;
+            padding: 85px 0;
+            animation: riseIn 0.9s ease both;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.12);
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            font-weight: 1000;
+            letter-spacing: -4px;
+            line-height: 0.98;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--yellow);
+        }
+
+        .hero-description {
+            max-width: 640px;
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn {
+            background: var(--yellow);
+            color: #26133e;
+        }
+
+        .hero .btn:hover {
+            background: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 45px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--yellow);
+        }
+
+        .stat span {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .floating-shape {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.75;
+            animation: float 4s ease-in-out infinite;
+            user-select: none;
+        }
+
+        .shape-one {
+            top: 20%;
+            right: 13%;
+        }
+
+        .shape-two {
+            top: 55%;
+            right: 7%;
+            animation-delay: 0.8s;
+        }
+
+        .shape-three {
+            bottom: 12%;
+            right: 28%;
+            animation-delay: 1.5s;
+        }
+
+        /* =========================
+           COUNTDOWN STRIP
+        ========================== */
+
+        .countdown-strip {
+            background: white;
+            padding: 28px 0;
+            box-shadow: 0 8px 28px rgba(50, 30, 80, 0.07);
+        }
+
+        .countdown-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .countdown-inner h3 {
+            font-size: 1.25rem;
+        }
+
+        .countdown-inner p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 12px;
+        }
+
+        .time-box {
+            min-width: 65px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #f4eaff;
+            text-align: center;
+        }
+
+        .time-box strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--purple);
+        }
+
+        .time-box span {
+            font-size: 0.72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        /* =========================
+           ABOUT SECTION
+        ========================== */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-copy h3 {
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+        }
+
+        .about-copy p {
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 28px;
+        }
+
+        .highlight {
+            padding: 18px;
+            background: white;
+            border-radius: 17px;
+            border: 1px solid #f0e6ff;
+            box-shadow: 0 8px 25px rgba(70, 35, 100, 0.05);
+        }
+
+        .highlight .icon {
+            font-size: 1.8rem;
+        }
+
+        .highlight h4 {
+            margin: 8px 0 3px;
+        }
+
+        .highlight p {
+            font-size: 0.88rem;
+            margin: 0;
+        }
+
+        .about-art {
+            min-height: 390px;
+            border-radius: 30px;
+            background: var(--gradient);
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            box-shadow: 0 18px 45px rgba(124, 58, 237, 0.2);
+        }
+
+        .about-art::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            right: -60px;
+            top: -70px;
+        }
+
+        .about-art .big-emoji {
+            font-size: 6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-art h3 {
+            position: relative;
+            z-index: 1;
+            font-size: 2rem;
+            max-width: 320px;
+        }
+
+        .about-art p {
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* =========================
+           EVENT CARDS
+        ========================== */
+
+        .events-section {
+            background: #f3edff;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .event-card {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            border: 1px solid #eee4ff;
+            box-shadow: 0 10px 28px rgba(48, 20, 80, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 20px 40px rgba(48, 20, 80, 0.12);
+        }
+
+        .event-icon {
+            width: 62px;
+            height: 62px;
+            display: grid;
+            place-items: center;
+            font-size: 2rem;
+            border-radius: 18px;
+            margin-bottom: 20px;
+        }
+
+        .purple-icon {
+            background: #eee3ff;
+        }
+
+        .pink-icon {
+            background: #ffe1f0;
+        }
+
+        .orange-icon {
+            background: #ffedd5;
+        }
+
+        .blue-icon {
+            background: #dff5ff;
+        }
+
+        .yellow-icon {
+            background: #fff7cc;
+        }
+
+        .green-icon {
+            background: #dcfce7;
+        }
+
+        .event-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .event-card p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #f4edff;
+            color: var(--purple);
+            font-size: 0.78rem;
+            font-weight: 750;
+        }
+
+        .event-card .event-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--purple);
+            font-weight: 800;
+        }
+
+        /* =========================
+           FEATURED EVENT BANNER
+        ========================== */
+
+        .featured-banner {
+            background: var(--dark);
+            color: white;
+            padding: 65px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .featured-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .featured-inner h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+            margin: 10px 0 15px;
+        }
+
+        .featured-inner p {
+            color: #d6cce9;
+            max-width: 600px;
+        }
+
+        .featured-emoji {
+            font-size: clamp(5rem, 12vw, 9rem);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* =========================
+           WORKSHOPS
+        ========================== */
+
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .workshop-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #eee4ff;
+            box-shadow: 0 8px 25px rgba(50, 30, 80, 0.06);
+            transition: transform 0.3s;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .workshop-art {
+            min-height: 150px;
+            display: grid;
+            place-items: center;
+            font-size: 4rem;
+        }
+
+        .art-one {
+            background: linear-gradient(135deg, #d9c4ff, #f9d5f0);
+        }
+
+        .art-two {
+            background: linear-gradient(135deg, #c9f0ff, #d8dcff);
+        }
+
+        .art-three {
+            background: linear-gradient(135deg, #ffe0b8, #ffd1dc);
+        }
+
+        .workshop-content {
+            padding: 23px;
+        }
+
+        .workshop-content h3 {
+            margin: 12px 0 8px;
+        }
+
+        .workshop-content p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 15px;
+        }
+
+        .workshop-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* =========================
+           SCHEDULE
+        ========================== */
+
+        .schedule-section {
+            background: #f3edff;
+        }
+
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .schedule-tab {
+            border: none;
+            background: white;
+            color: var(--purple);
+            border-radius: 30px;
+            padding: 12px 22px;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(50, 30, 80, 0.06);
+            transition: 0.2s;
+        }
+
+        .schedule-tab.active,
+        .schedule-tab:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        .schedule-panel {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .schedule-panel[hidden] {
+            display: none;
+        }
+
+        .schedule-item {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            gap: 20px;
+            padding: 23px;
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(50, 30, 80, 0.04);
+        }
+
+        .schedule-time {
+            color: var(--purple);
+            font-weight: 850;
+        }
+
+        .schedule-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .schedule-item p {
+            color: var(--muted);
+            font-size: 0.91rem;
+        }
+
+        /* =========================
+           COORDINATORS
+        ========================== */
+
+        .coordinator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .coordinator-card {
+            background: white;
+            border: 1px solid #eee4ff;
+            border-radius: 20px;
+            padding: 27px 18px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(50, 30, 80, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .coordinator-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .coordinator-avatar {
+            width: 90px;
+            height: 90px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            font-size: 2.6rem;
+        }
+
+        .coordinator-card h3 {
+            font-size: 1.1rem;
+        }
+
+        .coordinator-card .role {
+            color: var(--purple);
+            font-size: 0.87rem;
+            font-weight: 800;
+            margin: 5px 0;
+        }
+
+        .coordinator-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+
+        /* =========================
+           RULES AND GUIDELINES
+        ========================== */
+
+        .rules-section {
+            background: #fff5e9;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .rules-box {
+            background: white;
+            border-radius: 22px;
+            padding: 30px;
+            border: 1px solid #ffe5c5;
+            box-shadow: 0 8px 24px rgba(80, 45, 15, 0.04);
+        }
+
+        .rules-box h3 {
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+        }
+
+        .rules-box ul {
+            list-style: none;
+        }
+
+        .rules-box li {
+            position: relative;
+            padding: 10px 0 10px 29px;
+            color: var(--muted);
+            border-bottom: 1px solid #f5eee5;
+        }
+
+        .rules-box li:last-child {
+            border-bottom: none;
+        }
+
+        .rules-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: #16a34a;
+            font-weight: 900;
+        }
+
+        /* =========================
+           REGISTRATION FORM
+        ========================== */
+
+        .registration-section {
+            background:
+                radial-gradient(circle at 0% 100%, rgba(236, 72, 153, 0.09), transparent 35%),
+                radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.1), transparent 35%),
+                var(--light);
+        }
+
+        .registration-wrapper {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .registration-info {
+            padding: 35px;
+            border-radius: 25px;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .registration-info h3 {
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .registration-info p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .registration-info .info-item {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .registration-info .info-item strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .registration-form {
+            background: white;
+            border: 1px solid #eee4ff;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 12px 35px rgba(50, 30, 80, 0.07);
+        }
+
+        .registration-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 750;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ded5eb;
+            border-radius: 11px;
+            outline: none;
+            background: #fff;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-note {
+            margin-top: 12px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.9rem;
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+        /* =========================
+           FAQ
+        ========================== */
+
+        .faq-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #eee4ff;
+            border-radius: 15px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            border: none;
+            text-align: left;
+            color: var(--text);
+            font-weight: 800;
+        }
+
+        .faq-question span:last-child {
+            color: var(--purple);
+            font-size: 1.4rem;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 22px 20px;
+            color: var(--muted);
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        .faq-item.open .faq-question span:last-child {
+            transform: rotate(45deg);
+        }
+
+        /* =========================
+           FINAL CALL TO ACTION
+        ========================== */
+
+        .cta-section {
+            padding: 75px 0;
+            background: var(--gradient);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .cta-section .btn {
+            background: white;
+            color: var(--purple);
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #17132b;
+            color: white;
+            padding: 55px 0 22px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 35px;
+            margin-bottom: 35px;
+        }
+
+        .footer-brand .logo {
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand p,
+        .footer-column p {
+            color: #c5bad8;
+            font-size: 0.91rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin: 10px 0;
+            color: #c5bad8;
+            font-size: 0.9rem;
+        }
+
+        .footer-column a:hover {
+            color: #f9a8d4;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            display: grid;
+            place-items: center;
+            transition: background 0.2s;
+        }
+
+        .social-links a:hover {
+            background: var(--pink);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.13);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: #c5bad8;
+            font-size: 0.85rem;
+        }
+
+        /* =========================
+           ANIMATIONS
+        ========================== */
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            .event-grid,
+            .workshop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .coordinator-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .nav-inner {
+                padding: 15px 0;
+                flex-direction: column;
+                gap: 13px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 17px;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .floating-shape {
+                font-size: 2.7rem;
+            }
+
+            .about-grid,
+            .registration-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .about-art {
+                min-height: 300px;
+            }
+
+            .featured-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .featured-emoji {
+                align-self: center;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-inner {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .countdown {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding: 75px 0;
+            }
+
+            .hero h1 {
+                font-size: 3.3rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                gap: 22px;
+            }
+
+            .stat strong {
+                font-size: 1.5rem;
+            }
+
+            .event-grid,
+            .workshop-grid,
+            .coordinator-grid,
+            .footer-grid,
+            .form-grid,
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-item {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .registration-form,
+            .registration-info {
+                padding: 23px;
+            }
+
+            .time-box {
+                min-width: 58px;
+                padding: 8px;
+            }
+
+            .time-box strong {
+                font-size: 1.2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header class="navbar">
+        <div class="container nav-inner">
+
+            <a href="#home" class="logo">
+                NRIU<span> 2026</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#workshops">Workshops</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#rules">Rules</a></li>
+                    <li><a href="#register" class="nav-register">Register ↗</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="floating-shape shape-one">✨</div>
+            <div class="floating-shape shape-two">🎨</div>
+            <div class="floating-shape shape-three">🎵</div>
+
+            <div class="container">
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        ✦ THE ULTIMATE COLLEGE FEST ✦
+                    </div>
+
+                    <h1>
+                        NRIU<br>
+                        <span>2026</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        One campus. Countless talents. Unlimited memories.
+                        Experience an unforgettable celebration of technology,
+                        creativity, music, dance, and innovation.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#register" class="btn">
+                            Register Now →
+                        </a>
+
+                        <a href="#events" class="btn-outline">
+                            Explore Events
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+
+                        <div class="stat">
+                            <strong>20+</strong>
+                            <span>Exciting Events</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>3</strong>
+                            <span>Days of Fun</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>1000+</strong>
+                            <span>Expected Participants</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FESTIVAL COUNTDOWN
+        ========================== -->
+
+        <section class="countdown-strip">
+            <div class="container countdown-inner">
+
+                <div>
+                    <h3>🎉 The excitement starts here!</h3>
+                    <p>Our festival countdown is on.</p>
+                </div>
+
+                <div class="countdown" aria-label="Festival countdown">
+
+                    <div class="time-box">
+                        <strong id="days">00</strong>
+                        <span>Days</span>
+                    </div>
+
+                    <div class="time-box">
+                        <strong id="hours">00</strong>
+                        <span>Hours</span>
+                    </div>
+
+                    <div class="time-box">
+                        <strong id="minutes">00</strong>
+                        <span>Minutes</span>
+                    </div>
+
+                    <div class="time-box">
+                        <strong id="seconds">00</strong>
+                        <span>Seconds</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             ABOUT THE FEST
+        ========================== -->
+
+        <section class="section" id="about">
+            <div class="container">
+
+                <div class="about-grid">
+
+                    <div class="about-copy">
+
+                        <span class="gradient-text">
+                            ABOUT THE FESTIVAL
+                        </span>
+
+                        <h3>
+                            More than a festival.<br>
+                            It's an experience.
+                        </h3>
+
+                        <p>
+                            VIBRANCE 2026 is a celebration of student talent,
+                            imagination, teamwork, and innovation. It brings
+                            together students from different colleges to learn,
+                            compete, collaborate, and make unforgettable memories.
+                        </p>
+
+                        <p>
+                            From exciting coding challenges to energetic dance
+                            performances, from creative workshops to musical
+                            nights, there is something for everyone.
+                        </p>
+
+                        <a href="#register" class="btn">
+                            Be Part of It →
+                        </a>
+
+                        <div class="about-highlights">
+
+                            <div class="highlight">
+                                <div class="icon">🚀</div>
+                                <h4>Innovation</h4>
+                                <p>Showcase ideas and technical skills.</p>
+                            </div>
+
+                            <div class="highlight">
+                                <div class="icon">🎭</div>
+                                <h4>Creativity</h4>
+                                <p>Express yourself through art and culture.</p>
+                            </div>
+
+                            <div class="highlight">
+                                <div class="icon">🤝</div>
+                                <h4>Connections</h4>
+                                <p>Meet people and build new friendships.</p>
+                            </div>
+
+                            <div class="highlight">
+                                <div class="icon">🏆</div>
+                                <h4>Competition</h4>
+                                <p>Challenge yourself and win prizes.</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="about-art">
+                        <div class="big-emoji">🎪</div>
+
+                        <h3>
+                            Your talent deserves a stage.
+                        </h3>
+
+                        <p>
+                            Discover new passions, explore opportunities,
+                            and create memories that last beyond college.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             EVENTS
+        ========================== -->
+
+        <section class="section events-section" id="events">
+            <div class="container">
+
+                <div class="section-title">
+                    <span class="eyebrow">FIND YOUR SPOTLIGHT</span>
+                    <h2>Explore Our <span class="gradient-text">Events</span></h2>
+                    <p>
+                        Whether you love technology, music, art, or competition,
+                        find the event that matches your vibe.
+                    </p>
+                </div>
+
+                <div class="event-grid">
+
+                    <article class="event-card">
+                        <div class="event-icon purple-icon">💻</div>
+                        <span class="tag">Technical</span>
+                        <h3>Code Clash</h3>
+                        <p>
+                            Solve programming challenges, think logically,
+                            and compete with the brightest coding minds.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon pink-icon">🎤</div>
+                        <span class="tag">Cultural</span>
+                        <h3>Battle of Bands</h3>
+                        <p>
+                            Bring your musical talent to the stage and
+                            create an unforgettable performance.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon orange-icon">💃</div>
+                        <span class="tag">Performance</span>
+                        <h3>Dance Mania</h3>
+                        <p>
+                            Show your moves, express your personality,
+                            and own the dance floor.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon blue-icon">🤖</div>
+                        <span class="tag">Innovation</span>
+                        <h3>Robo Rumble</h3>
+                        <p>
+                            Explore robotics, engineering, and creative
+                            problem-solving in an exciting challenge.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon yellow-icon">📸</div>
+                        <span class="tag">Creative</span>
+                        <h3>Shutter Stories</h3>
+                        <p>
+                            Capture emotions, tell stories, and transform
+                            ordinary moments into extraordinary photographs.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon green-icon">🧠</div>
+                        <span class="tag">Challenge</span>
+                        <h3>Quiz Quest</h3>
+                        <p>
+                            Test your general knowledge, teamwork, and
+                            quick-thinking abilities.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon pink-icon">🎨</div>
+                        <span class="tag">Art</span>
+                        <h3>Canvas Carnival</h3>
+                        <p>
+                            Turn your imagination into art and showcase
+                            your unique creative style.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon orange-icon">🎬</div>
+                        <span class="tag">Media</span>
+                        <h3>Short Film Showdown</h3>
+                        <p>
+                            Create a short film, tell a powerful story,
+                            and share your filmmaking skills.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-icon purple-icon">🎮</div>
+                        <span class="tag">Gaming</span>
+                        <h3>Game Arena</h3>
+                        <p>
+                            Challenge other players in friendly gaming
+                            competitions and team-based matches.
+                        </p>
+                        <a href="#register" class="event-link">
+                            Join Event →
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             FEATURED EVENT
+        ========================== -->
+
+        <section class="featured-banner">
+            <div class="container featured-inner">
+
+                <div>
+                    <span class="tag">SPECIAL HIGHLIGHT</span>
+
+                    <h2>
+                        The Grand<br>
+                        <span style="color: #facc15;">Cultural Night</span>
+                    </h2>
+
+                    <p>
+                        Lights, music, performances, and unforgettable energy.
+                        Celebrate creativity with fellow students during our
+                        special festival night.
+                    </p>
+
+                    <br>
+
+                    <a href="#schedule" class="btn">
+                        View Schedule →
+                    </a>
+                </div>
+
+                <div class="featured-emoji">
+                    🎆
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             WORKSHOPS
+        ========================== -->
+
+        <section class="section" id="workshops">
+            <div class="container">
+
+                <div class="section-title">
+                    <span class="eyebrow">LEARN SOMETHING NEW</span>
+                    <h2>Hands-On <span class="gradient-text">Workshops</span></h2>
+                    <p>
+                        Learn practical skills, explore new technologies,
+                        and gain ideas you can use beyond the festival.
+                    </p>
+                </div>
+
+                <div class="workshop-grid">
+
+                    <article class="workshop-card">
+                        <div class="workshop-art art-one">🤖</div>
+
+                        <div class="workshop-content">
+                            <span class="tag">Technology</span>
+                            <h3>AI & Prompt Engineering</h3>
+                            <p>
+                                Discover how generative AI works and learn
+                                to write effective prompts for AI tools.
+                            </p>
+
+                            <div class="workshop-meta">
+                                <span>⏱ 2 hours</span>
+                                <span>📍 Computer Lab</span>
+                            </div>
+
+                            <br>
+
+                            <a href="#register" class="event-link">
+                                Register →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="workshop-card">
+                        <div class="workshop-art art-two">🌐</div>
+
+                        <div class="workshop-content">
+                            <span class="tag">Development</span>
+                            <h3>Web Development Basics</h3>
+                            <p>
+                                Learn how HTML, CSS, and JavaScript work
+                                together to create interactive websites.
+                            </p>
+
+                            <div class="workshop-meta">
+                                <span>⏱ 3 hours</span>
+                                <span>📍 Innovation Lab</span>
+                            </div>
+
+                            <br>
+
+                            <a href="#register" class="event-link">
+                                Register →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="workshop-card">
+                        <div class="workshop-art art-three">📸</div>
+
+                        <div class="workshop-content">
+                            <span class="tag">Creative Skills</span>
+                            <h3>Photography Masterclass</h3>
+                            <p>
+                                Explore composition, lighting, framing,
+                                and creative storytelling through photography.
+                            </p>
+
+                            <div class="workshop-meta">
+                                <span>⏱ 2 hours</span>
+                                <span>📍 Seminar Hall</span>
+                            </div>
+
+                            <br>
+
+                            <a href="#register" class="event-link">
+                                Register →
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             EVENT SCHEDULE
+        ========================== -->
+
+        <section class="section schedule-section" id="schedule">
+            <div class="container">
+
+                <div class="section-title">
+                    <span class="eyebrow">PLAN YOUR FESTIVAL</span>
+                    <h2>Event <span class="gradient-text">Schedule</span></h2>
+                    <p>
+                        Explore the sample three-day programme.
+                        Final timings can be updated by the organisers.
+                    </p>
+                </div>
+
+                <div class="schedule-tabs">
+                    <button class="schedule-tab active"
+                            type="button"
+                            data-day="day1"
+                            aria-selected="true">
+                        Day 1
+                    </button>
+
+                    <button class="schedule-tab"
+                            type="button"
+                            data-day="day2"
+                            aria-selected="false">
+                        Day 2
+                    </button>
+
+                    <button class="schedule-tab"
+                            type="button"
+                            data-day="day3"
+                            aria-selected="false">
+                        Day 3
+                    </button>
+                </div>
+
+                <div class="schedule-panel" id="day1">
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">9:00 AM</div>
+                        <div>
+                            <h3>Inauguration Ceremony</h3>
+                            <p>
+                                Welcome address, ceremonial opening,
+                                and introduction to VIBRANCE 2026.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">10:30 AM</div>
+                        <div>
+                            <h3>Code Clash Begins</h3>
+                            <p>
+                                Put your programming and problem-solving
+                                skills to the test.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">1:30 PM</div>
+                        <div>
+                            <h3>AI Workshop</h3>
+                            <p>
+                                Explore generative AI and practical
+                                prompt-engineering techniques.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">4:00 PM</div>
+                        <div>
+                            <h3>Photography Challenge</h3>
+                            <p>
+                                Capture creative moments around campus.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="schedule-panel" id="day2" hidden>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">9:30 AM</div>
+                        <div>
+                            <h3>Robotics Challenge</h3>
+                            <p>
+                                Explore engineering and compete in
+                                a robotics-themed challenge.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">11:30 AM</div>
+                        <div>
+                            <h3>Web Development Workshop</h3>
+                            <p>
+                                Build your understanding of modern
+                                website development.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">2:00 PM</div>
+                        <div>
+                            <h3>Quiz Quest</h3>
+                            <p>
+                                Team up and test your knowledge
+                                across multiple topics.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">5:00 PM</div>
+                        <div>
+                            <h3>Dance Mania</h3>
+                            <p>
+                                Enjoy energetic performances and
+                                celebrate dance and creativity.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="schedule-panel" id="day3" hidden>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">10:00 AM</div>
+                        <div>
+                            <h3>Canvas Carnival</h3>
+                            <p>
+                                Celebrate art, imagination, and
+                                creative expression.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">12:00 PM</div>
+                        <div>
+                            <h3>Short Film Showcase</h3>
+                            <p>
+                                Watch student-created films and
+                                discover new storytelling talent.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">3:00 PM</div>
+                        <div>
+                            <h3>Prize Distribution</h3>
+                            <p>
+                                Recognise participants and celebrate
+                                the winners of the festival.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="schedule-item">
+                        <div class="schedule-time">5:00 PM</div>
+                        <div>
+                            <h3>Grand Cultural Night</h3>
+                            <p>
+                                Close the festival with music,
+                                performances, and celebrations.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             EVENT COORDINATORS
+        ========================== -->
+
+        <section class="section" id="team">
+            <div class="container">
+
+                <div class="section-title">
+                    <span class="eyebrow">THE PEOPLE BEHIND THE MAGIC</span>
+                    <h2>Meet the <span class="gradient-text">Team</span></h2>
+                    <p>
+                        Meet the team coordinating the events and helping
+                        make the festival a memorable experience.
+                    </p>
+                </div>
+
+                <div class="coordinator-grid">
+
+                    <article class="coordinator-card">
+                        <div class="coordinator-avatar">👩‍💻</div>
+                        <h3>Coordinator Name</h3>
+                        <div class="role">Technical Events</div>
+                        <p>technical@example.com</p>
+                    </article>
+
+                    <article class="coordinator-card">
+                        <div class="coordinator-avatar">🎤</div>
+                        <h3>Coordinator Name</h3>
+                        <div class="role">Cultural Events</div>
+                        <p>cultural@example.com</p>
+                    </article>
+
+                    <article class="coordinator-card">
+                        <div class="coordinator-avatar">🎨</div>
+                        <h3>Coordinator Name</h3>
+                        <div class="role">Creative Events</div>
+                        <p>creative@example.com</p>
+                    </article>
+
+                    <article class="coordinator-card">
+                        <div class="coordinator-avatar">🤝</div>
+                        <h3>Coordinator Name</h3>
+                        <div class="role">Registration & Helpdesk</div>
+                        <p>helpdesk@example.com</p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             RULES AND GUIDELINES
+        ========================== -->
+
+        <section class="section rules-section" id="rules">
+            <div class="container">
+
+                <div class="section-title">
+                    <span class="eyebrow">BE READY, BE RESPECTFUL</span>
+                    <h2>Rules & <span class="gradient-text">Guidelines</span></h2>
+                    <p>
+                        Follow these general guidelines to help everyone
+                        enjoy a safe and successful festival.
+                    </p>
+                </div>
+
+                <div class="rules-grid">
+
+                    <div class="rules-box">
+                        <h3>📋 General Rules</h3>
+
+                        <ul>
+                            <li>Register for events before their stated deadlines.</li>
+                            <li>Carry your college ID card when required.</li>
+                            <li>Arrive at the event venue on time.</li>
+                            <li>Follow instructions given by event coordinators.</li>
+                            <li>Respect all participants, guests, and organisers.</li>
+                            <li>Keep the campus clean and dispose of waste properly.</li>
+                        </ul>
+                    </div>
+
+                    <div class="rules-box">
+                        <h3>🏆 Competition Guidelines</h3>
+
+                        <ul>
+                            <li>Read the specific rules for your chosen event.</li>
+                            <li>Participants must submit their own work where required.</li>
+                            <li>Use of unauthorised materials may lead to disqualification.</li>
+                            <li>Judges' decisions will follow the published event criteria.</li>
+                            <li>Team events must follow their stated team-size limits.</li>
+                            <li>Contact the coordinator if you need clarification.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             REGISTRATION
+        ========================== -->
+
+        <section class="section registration-section" id="register">
+            <div class="container">
+
+                <div class="section-title">
+                    <span class="eyebrow">YOUR FESTIVAL JOURNEY STARTS HERE</span>
+                    <h2>Join the <span class="gradient-text">Celebration</span></h2>
+                    <p>
+                        Fill out the registration form to express your interest
+                        in participating in VIBRANCE 2026.
+                    </p>
+                </div>
+
+                <div class="registration-wrapper">
+
+                    <aside class="registration-info">
+
+                        <h3>Ready to make memories?</h3>
+
+                        <p>
+                            Pick your favourite event, meet new people,
+                            learn new skills, and be part of something exciting.
+                        </p>
+
+                        <div class="info-item">
+                            <strong>📅 Festival Dates</strong>
+                            <span>Update with confirmed dates</span>
+                        </div>
+
+                        <div class="info-item">
+                            <strong>📍 Venue</strong>
+                            <span>Update with your college name and venue</span>
+                        </div>
+
+                        
+                        <div class="info-item">
+                            <strong>✨ What to Expect</strong>
+                            <span>Competitions, workshops, performances, and more!</span>
+                        </div>
+
+                    </aside>
+
+                    <form class="registration-form" id="registrationForm">
+
+                        <h3>Participant Registration</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    placeholder="Enter your name"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Enter phone number"
+                                    autocomplete="tel"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="college">College Name *</label>
+                                <input
+                                    type="text"
+                                    id="college"
+                                    name="college"
+                                    placeholder="Enter college name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department">Department *</label>
+                                <select id="department" name="department" required>
+                                    <option value="">Choose department</option>
+                                    <option value="CSE">Computer Science</option>
+                                    <option value="AI-ML">AI & Machine Learning</option>
+                                    <option value="ECE">Electronics & Communication</option>
+                                    <option value="EEE">Electrical & Electronics</option>
+                                    <option value="Mechanical">Mechanical Engineering</option>
+                                    <option value="Civil">Civil Engineering</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="year">Year of Study *</label>
+                                <select id="year" name="year" required>
+                                    <option value="">Choose year</option>
+                                    <option value="1">First Year</option>
+                                    <option value="2">Second Year</option>
+                                    <option value="3">Third Year</option>
+                                    <option value="4">Fourth Year</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="event">Choose an Event *</label>
+                                <select id="event" name="event" required>
+                                    <option value="">Select an event</option>
+                                    <option value="Code Clash">Code Clash</option>
+                                    <option value="Battle of Bands">Battle of Bands</option>
+                                    <option value="Dance Mania">Dance Mania</option>
+                                    <option value="Robo Rumble">Robo Rumble</option>
+                                    <option value="Shutter Stories">Shutter Stories</option>
+                                    <option value="Quiz Quest">Quiz Quest</option>
+                                    <option value="Canvas Carnival">Canvas Carnival</option>
+                                    <option value="Short Film Showdown">Short Film Showdown</option>
+                                    <option value="Game Arena">Game Arena</option>
+                                    <option value="AI Workshop">AI & Prompt Engineering Workshop</option>
+                                    <option value="Web Workshop">Web Development Workshop</option>
+                                    <option value="Photography Workshop">Photography Workshop</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="message">Additional Information (Optional)</label>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    placeholder="Tell us anything else the organisers should know..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn">
+                            Submit Registration →
+                        </button>
+
+                        <p class="form-note">
+                            * Required fields. This demonstration form does not
+                            send or save your information to a server.
+                        </p>
+
+                        <div
+                            class="form-message"
+                            id="formMessage"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             FREQUENTLY ASKED QUESTIONS
+        ========================== -->
+
+        <section class="section" id="faq">
+            <div class="container">
+
+                <div class="section-title">
+                    <span class="eyebrow">GOT QUESTIONS?</span>
+                    <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+                    <p>
+                        Here are a few things participants may want to know
+                        before joining the festival.
+                    </p>
+                </div>
+
+                <div class="faq-list">
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Who can participate in the festival?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Eligibility depends on the event. Check the
+                                individual event guidelines or contact the
+                                organisers for confirmation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Can I register for multiple events?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                That depends on event timings and registration
+                                rules. Check for schedule conflicts before
+                                signing up for multiple activities.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Is there a registration fee?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Add the confirmed registration fee details here.
+                                Some events may be free, while others may have
+                                separate participation charges.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>How do I contact an event coordinator?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>
+                                Use the coordinator contact information listed
+                                in the Team section, or replace the sample
+                                contact details with your college's official
+                                festival contact information.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+             FINAL CALL TO ACTION
+        ========================== -->
+
+        <section class="cta-section">
+            <div class="container">
+
+                <h2>Make Your Moment Count ✨</h2>
+
+                <p>
+                    Bring your ideas, show your talent, meet amazing people,
+                    and become part of the VIBRANCE 2026 experience.
+                </p>
+
+                <a href="#register" class="btn">
+                    Register for the Fest →
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        NRIU<span style="color: white;"> '26</span>
+                    </a>
+
+                    <p>
+                        A celebration of technology, creativity, culture,
+                        and student talent. Create memories that last.
+                    </p>
+
+                    <div class="social-links">
+                        <a href="#register" aria-label="Instagram">📸</a>
+                        <a href="#register" aria-label="Facebook">📘</a>
+                        <a href="#register" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#about">About the Fest</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#workshops">Workshops</a></li>
+                        <li><a href="#schedule">Schedule</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Information</h3>
+                    <ul>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#rules">Rules & Guidelines</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#register">Registration</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <p>📍NRIU, agiripalli</p>
+                    <p>📞 xxx-xxx-xxxx</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 NRIU. All rights reserved.</p>
+                <p>Designed with 💜 by the Fest Team</p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT INTERACTIONS
+    ========================== -->
+
+    <script>
+        /* --------------------------------
+           COUNTDOWN TIMER
+
+           Replace the date below with the
+           actual festival start date.
+        --------------------------------- */
+
+        const festivalDate = new Date("December 15, 2026 09:00:00").getTime();
+
+        function updateCountdown() {
+            const now = Date.now();
+            const difference = festivalDate - now;
+
+            if (difference <= 0) {
+                document.getElementById("days").textContent = "00";
+                document.getElementById("hours").textContent = "00";
+                document.getElementById("minutes").textContent = "00";
+                document.getElementById("seconds").textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(
+                (difference % (1000 * 60 * 60 * 24)) /
+                (1000 * 60 * 60)
+            );
+
+            const minutes = Math.floor(
+                (difference % (1000 * 60 * 60)) /
+                (1000 * 60)
+            );
+
+            const seconds = Math.floor(
+                (difference % (1000 * 60)) / 1000
+            );
+
+            document.getElementById("days").textContent =
+                String(days).padStart(2, "0");
+
+            document.getElementById("hours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("minutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("seconds").textContent =
+                String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+
+        /* --------------------------------
+           INTERACTIVE SCHEDULE TABS
+        --------------------------------- */
+
+        const scheduleTabs = document.querySelectorAll(".schedule-tab");
+        const schedulePanels = document.querySelectorAll(".schedule-panel");
+
+        scheduleTabs.forEach(function (tab) {
+            tab.addEventListener("click", function () {
+                const selectedDay = tab.dataset.day;
+
+                scheduleTabs.forEach(function (item) {
+                    item.classList.remove("active");
+                    item.setAttribute("aria-selected", "false");
+                });
+
+                tab.classList.add("active");
+                tab.setAttribute("aria-selected", "true");
+
+                schedulePanels.forEach(function (panel) {
+                    panel.hidden = panel.id !== selectedDay;
+                });
+            });
+        });
+
+
+        /* --------------------------------
+           INTERACTIVE FAQ ACCORDION
+        --------------------------------- */
+
+        const faqQuestions = document.querySelectorAll(".faq-question");
+
+        faqQuestions.forEach(function (question) {
+            question.addEventListener("click", function () {
+                const currentItem = question.closest(".faq-item");
+                const isAlreadyOpen = currentItem.classList.contains("open");
+
+                document.querySelectorAll(".faq-item").forEach(function (item) {
+                    item.classList.remove("open");
+
+                    const button = item.querySelector(".faq-question");
+                    button.setAttribute("aria-expanded", "false");
+                });
+
+                if (!isAlreadyOpen) {
+                    currentItem.classList.add("open");
+                    question.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+
+
+        /* --------------------------------
+           REGISTRATION FORM DEMO
+
+           This displays a confirmation message.
+           It does not send information to a server.
+        --------------------------------- */
+
+        const registrationForm = document.getElementById("registrationForm");
+        const formMessage = document.getElementById("formMessage");
+
+        registrationForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!registrationForm.checkValidity()) {
+                registrationForm.reportValidity();
+                return;
+            }
+
+            const participantName =
+                document.getElementById("fullName").value.trim();
+
+            const selectedEvent =
+                document.getElementById("event").value;
+
+            formMessage.textContent =
+                "Thank you, " + participantName +
+                "! Your demo registration for " + selectedEvent +
+                " has been completed on this page. This form does not save or send your details.";
+
+            formMessage.classList.add("show");
+
+            formMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        });
+    </script>
+
+</body>
+</html>
