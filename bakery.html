@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sweet Treats Bakery</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #fff5f5;
+            color: #5c3d36;
+        }
+
+        header {
+            background: #f4c2c2;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            color: #8b4545;
+            font-size: 35px;
+        }
+
+        nav {
+            background: #a65d5d;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd6d6;
+            border-bottom: 2px solid white;
+        }
+
+        .banner {
+            background: #ffe4e1;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .banner h2 {
+            color: #a65d5d;
+            font-size: 30px;
+        }
+
+        .section {
+            background: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #a65d5d;
+            border-bottom: 2px solid #f4c2c2;
+            padding-bottom: 10px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff0f0;
+            width: 220px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 5px 15px #d8b5b5;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .price {
+            color: #b34d4d;
+            font-weight: bold;
+        }
+
+        .offers {
+            background: #ffe4e1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        button {
+            background: #a65d5d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d88989;
+        }
+
+        footer {
+            background: #a65d5d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .card {
+                width: 90%;
+            }
+
+            .section {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>♡ SWEET TREATS BAKERY ♡</h1>
+    <p>Freshly Baked With Love!</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#cakes">Cakes</a>
+    <a href="#pastries">Pastries</a>
+    <a href="#cookies">Cookies</a>
+    <a href="#offers">Offers</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="banner" id="home">
+    <h2>Welcome to Our Little Bakery! ♡</h2>
+    <p>Happiness is homemade and served with sweetness.</p>
+    <p>Enjoy delicious cakes, pastries and cookies!</p>
+    <button onclick="location.href='#cakes'">Explore Our Treats</button>
+</div>
+
+<div class="section" id="cakes">
+    <h2>🎂 Our Delicious Cakes</h2>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKSqj4eyJnk1OP12X5ax7Aj-lqyfdCJK_LntHyPjbPJ_fodF3nUI8kMXGw3JO4ONUdBRofB-YvyM5Q0Y5_SeFcHdCCTRHBSlRNC-uG9iHX&s=10" alt="Chocolate Cake">
+            <h3>Chocolate Cake</h3>
+            <p>Rich and creamy chocolate delight.</p>
+            <p class="price">₹650</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq5Jq9VLb1vm3HpAl8iUCzMxTCpYXfyTDh0dR-d24Fbg&s=10" alt="Strawberry Cake">
+            <h3>Strawberry Cake</h3>
+            <p>Fresh strawberry cream cake.</p>
+            <p class="price">₹750</p>
+        </div>
+
+        <div class="card">
+            <img src="data:image/jpeg;base64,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" alt="Vanilla Cake">
+            <h3>Vanilla Cake</h3>
+            <p>Soft and fluffy vanilla cake.</p>
+            <p class="price">₹550</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section" id="pastries">
+    <h2>🧁 Fresh Pastries</h2>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZWmS90vkTNRv8xZMGK_OcdZSOPEMkCDe-CSD7AOLazk-KNEAsvn2CKn4D&s=10" alt="Chocolate Pastry">
+            <h3>Chocolate Pastry</h3>
+            <p class="price">₹90</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQExVYTOoEuiD-je4irRvn2z84rFSPfQTJdJF_9W02v5ke9BKyombZ-eHI&s=10" alt="Black Forest Pastry">
+            <h3>Black Forest</h3>
+            <p class="price">₹100</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg4ksKFxbCUfBCyk1gp-UHUksYOxHSvUfQHsL1ILueradKxr5Zd_hTogg&s=10" alt="Red Velvet Pastry">
+            <h3>Red Velvet</h3>
+            <p class="price">₹120</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section" id="cookies">
+    <h2>🍪 Homemade Cookies</h2>
+
+    <div class="gallery">
+
+        <div class="card">
+            <img src="https://images.openai.com/static-rsc-4/5zWaSYmcH26_HXCJACzSi4JIeO62fwV96Z9j01W3dywBdmIaVciWdDdJATHvIkmPbrvw4-cJmpji8e-PFeF4scHqXwTBMjWXmNm94AnyhtkwOfquHX30DzaIkmlQGsfXH_1V5eN1-6zoNnwMFd3eQ3IRFzlqxooZkV7PluXsV8TlRY6-LriSeFVMzNOMLYsl?purpose=fullsize" alt="Chocolate Chip Cookies">
+            <h3>Chocolate Chip</h3>
+            <p class="price">₹150 / pack</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsQsghwBvrZ3Shrfb3c6d3p-1xBn64AKo7zZkPxcL4_w&s=10" alt="Butter Cookies">
+            <h3>Butter Cookies</h3>
+            <p class="price">₹120 / pack</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwCXh9T-zFSNrsi7wB1JjCUAvDKZozUmP2GBolkFBXXSGxvcIY2zF9dUE&s=10" alt="Vanilla Cookies">
+            <h3>Vanilla Cookies</h3>
+            <p class="price">₹100 / pack</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+    <h2>🎀 Custom Cake Designs</h2>
+    <div class="gallery">
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR00ztrbvbUtpIOdaTOXCnR-MHyCLChVfZj-3Fj0DUaFdDF2tswY8RrZwI&s=10" alt="Birthday Cake">
+            <h3>Birthday Cakes</h3>
+            <p>Make your birthdays extra special!</p>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxiOAqqGjZ0KayTwbxBWWsikMwxTq4TYtj-dZ2TH0-nQ&s=10" alt="Wedding Cake">
+            <h3>Wedding Cakes</h3>
+            <p>Beautiful cakes for special moments.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://www.justbake.in/uploads1/cake-51.jpg?v=1727670814" alt="Photo Cake">
+            <h3>Photo Cakes</h3>
+            <p>Your favourite memories on a cake!</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="section" id="offers">
+    <div class="offers">
+        <h2>🎉 Seasonal Special Offers 🎉</h2>
+        <p>♡ 20% OFF on Birthday Cakes</p>
+        <p>♡ Buy 2 Pastries and Get 1 Free</p>
+        <p>♡ 15% OFF on Cookie Packs</p>
+        <p>♡ Special Christmas and New Year Hampers</p>
+        <button>Grab Your Offers</button>
+    </div>
+</div>
+
+<div class="section" id="contact">
+    <h2>♡ Visit Our Bakery ♡</h2>
+    <p>📍 Address: MG Road, Vijayawada</p>
+    <p>📞 Phone: 9876543210</p>
+    <p>✉ Email: sweettreats@gmail.com</p>
+    <p>🕒 Timings: 9:00 AM - 9:00 PM</p>
+</div>
+
+<footer>
+    <h3>♡ Sweet Treats Bakery ♡</h3>
+    <p>Made with Love and a Little Sugar!</p>
+    <p>Copyright 2026 Sweet Treats Bakery</p>
+</footer>
+
+</body>
+</html>
